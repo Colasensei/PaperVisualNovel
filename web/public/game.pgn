@@ -1,0 +1,108 @@
+// ========================================
+// game.pgn — PaperVisualNovel 游戏脚本
+// ========================================
+
+// 1. 基础文本输出
+say 按下Enter以继续；按下Esc以打开菜单 0.5 green
+say 欢迎来到PaperVisualNovel 0.5 green
+say 这是一个视觉小说引擎 0.5 white
+say 让我们开始吧 0.8 yellow
+
+// 2. 不同颜色的文本
+say 我可以显示不同颜色的文字 0.3 white
+say 这是红色的文字 0.5 red
+say 这是绿色的文字 0.5 green
+say 这是黄色的文字 0.5 yellow
+say 这是青色的文字 0.5 aqua
+cls
+
+// 3. 选择分支系统
+say 现在让我们来试试选择分支 0.5 white
+say 请做出你的选择 0.5 yellow
+
+choose 3 COFFEE:喝咖啡 TEA:喝茶 WATER:喝水
+
+COFFEE:
+say 你选择了喝咖啡 0.5 red
+say 咖啡因让你精神焕发 0.5 white
+jump AFTER_CHOICE
+
+TEA:
+say 你选择了喝茶 0.5 green
+say 茶香让你感到宁静 0.5 white
+jump AFTER_CHOICE
+
+WATER:
+say 你选择了喝水 0.5 blue
+say 水是生命之源 0.5 white
+jump AFTER_CHOICE
+
+AFTER_CHOICE:
+// 4. 变量系统
+say 现在让我们学习变量系统 0.5 white
+
+set score = 100
+say 你的初始分数是100分 0.5 white
+
+say 你答对了一个问题 0.5 green
+set score += 10
+say 现在你的分数是${score}分 0.5 white
+
+say 你答错了另一个问题 0.5 red
+set score -= 20
+say 现在你的分数是${score}分 0.5 white
+
+// 5. 条件判断
+say 让我们检查一下你的分数等级 0.5 white
+
+if score >= 100 EXCELLENT
+if score >= 80 GOOD
+if score >= 60 PASS
+jump FAIL
+
+EXCELLENT:
+say 优秀你的分数超过100分 0.5 yellow
+jump END_TEST
+
+GOOD:
+say 良好你的分数在80-99分之间 0.5 green
+jump END_TEST
+
+PASS:
+say 及格你的分数在60-79分之间 0.5 aqua
+jump END_TEST
+
+FAIL:
+say 不及格你的分数低于60分 0.5 red
+jump END_TEST
+
+END_TEST:
+say 变量和条件测试完成 0.5 white
+
+// 6. 输入你的名字
+input "请输入你的名字" player_name
+say 你好${player_name}很高兴认识你 0.5 yellow
+
+// 7. 结局
+say 教程到此结束感谢你的体验 0.5 green
+endname "教程完成"
+end
+
+// ========================================
+// CG 画廊（引擎自动发现此标签）
+// ========================================
+@gallery_cg
+CG_GALLERY:
+    narrate "CG 画廊——你的精彩瞬间" 1.0 white
+    narrate "这里展示你在游戏中收集的CG图片" 0.8 gray
+    narrate "继续游戏以解锁更多CG" 0.8 gray
+    end
+
+// ========================================
+// 音乐鉴赏（引擎自动发现此标签）
+// ========================================
+@gallery_music
+MUSIC_GALLERY:
+    narrate "音乐鉴赏——聆听回忆" 1.0 white
+    bgm list
+    end

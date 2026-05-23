@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PaperForge</string>
+    <string name="title_activity_main">PaperForge</string>
+    <string name="package_name">com.paperforge.app</string>
+    <string name="custom_url_scheme">com.paperforge.app</string>
+</resources>

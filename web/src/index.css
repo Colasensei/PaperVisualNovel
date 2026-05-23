@@ -1,0 +1,124 @@
+/* ========================================
+   PaperVisualNovel — 全局样式 & 毛玻璃系统
+   ======================================== */
+
+:root {
+  --glass-blur: 16px;
+  --glass-saturation: 180%;
+  --glass-bg: rgba(0, 0, 0, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --color-bg: #0a0a0a;
+  --color-text: #e0e0e0;
+  --color-accent: #ffdd55;
+  --font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* ---- 毛玻璃 ---- */
+.glass {
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-heavy {
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-light {
+  backdrop-filter: blur(8px) saturate(150%);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---- 全屏 ---- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- 动画 ---- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.animate-fade-in { animation: fadeIn 0.5s ease-out; }
+.animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+/* ==== 响应式设计 ==== */
+
+/* 16:9 台式机 (1920x1080, 1366x768) */
+@media (min-aspect-ratio: 16/9) {
+  :root { --dialog-width: 85%; }
+}
+
+/* 16:10 笔记本 */
+@media (aspect-ratio: 16/10) {
+  :root { --dialog-width: 88%; }
+}
+
+/* 4:3 或更窄 */
+@media (max-aspect-ratio: 4/3) {
+  :root { --dialog-width: 94%; }
+}
+
+/* 手机横屏 (高度很小) */
+@media (max-height: 500px) {
+  .screen { font-size: 14px; }
+  :root {
+    --dialog-font-size: 16px;
+    --dialog-padding: 12px 20px;
+  }
+}
+
+/* 平板 */
+@media (min-width: 768px) and (max-width: 1024px) {
+  :root { --dialog-width: 90%; }
+}
+
+/* 针对移动端触控优化 */
+@media (pointer: coarse) {
+  button { min-height: 44px; }
+}
